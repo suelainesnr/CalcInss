@@ -1,0 +1,22 @@
+<div>
+  <h2 *ngIf="!id">Criar worker</h2>
+  <h2 *ngIf="id">Editar worker</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()">
+    <div>
+      <label>Nome</label><br>
+      <input formControlName="nome" />
+      <div *ngIf="form.get('nome')?.invalid && form.get('nome')?.touched" style="color: red">Nome é obrigatório.</div>
+    </div>
+    <div>
+      <label>Salário</label><br>
+      <input type="number" formControlName="salario" />
+      <div *ngIf="form.get('salario')?.invalid && form.get('salario')?.touched" style="color: red">Salário deve ser >= 0.</div>
+    </div>
+
+    <div style="margin-top: 12px;">
+      <button type="submit" class="button">Salvar</button>
+      <button type="button" class="button" (click)="cancel()">Cancelar</button>
+    </div>
+  </form>
+</div>

@@ -1,0 +1,28 @@
+<div>
+  <div style="margin-bottom: 12px;">
+    <button class="button" (click)="create()">Novo worker</button>
+  </div>
+
+  <div *ngIf="loading">Carregando...</div>
+  <div *ngIf="error" style="color: red">{{error}}</div>
+
+  <table class="table" *ngIf="!loading && workers.length">
+    <thead>
+      <tr><th>ID</th><th>Nome</th><th>Salário</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let w of workers">
+        <td>{{w.id}}</td>
+        <td>{{w.nome}}</td>
+        <td>{{w.salario | number:'1.2-2'}}</td>
+        <td>
+          <button class="button" (click)="edit(w)">Editar</button>
+          <button class="button" (click)="remove(w)">Excluir</button>
+          <button class="button" (click)="calcInss(w)">Calcular INSS</button>
+        </td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="!loading && !workers.length">Nenhum worker encontrado.</div>
+</div>
